@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+  --background: #0a0f0d;
+  --foreground: #e8f5e9;
+  --card: #121a16;
+  --card-hover: #1a2620;
+  --border: #1e3a2a;
+  --muted: #4a6358;
+}
+
+body {
+  font-family: var(--font-outfit);
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+/* Animated gradient background */
+.gradient-bg {
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(249, 115, 22, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 70%),
+    var(--background);
+}
+
+/* Glass card effect */
+.glass-card {
+  background: linear-gradient(135deg, rgba(18, 26, 22, 0.9) 0%, rgba(26, 38, 32, 0.8) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--card);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Amount colors */
+.amount-positive {
+  color: #ef4444;
+}
+
+.amount-negative {
+  color: #22c55e;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.4); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Button styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 
+         text-white font-medium px-6 py-3 rounded-xl transition-all duration-300 
+         shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 hover:scale-[1.02];
+}
+
+.btn-secondary {
+  @apply bg-card hover:bg-card-hover text-foreground border border-border 
+         font-medium px-6 py-3 rounded-xl transition-all duration-300;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full bg-card border border-border rounded-xl px-4 py-3 
+         text-foreground placeholder:text-muted 
+         focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500
+         transition-all duration-200;
+}
+

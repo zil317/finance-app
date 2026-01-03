@@ -1,0 +1,14 @@
+from app.routers.auth import router as auth_router
+from app.routers.plaid import router as plaid_router
+from app.routers.accounts import router as accounts_router
+from app.routers.transactions import router as transactions_router
+from app.routers.categories import router as categories_router
+
+__all__ = [
+    "auth_router",
+    "plaid_router", 
+    "accounts_router",
+    "transactions_router",
+    "categories_router",
+]
+
